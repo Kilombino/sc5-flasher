@@ -271,7 +271,9 @@ async function factory(){
 }
 function wire(){
  document.querySelectorAll("#modes button").forEach(b=>b.onclick=()=>send("mode",b.dataset.mode,
-   b.dataset.mode==="idle"?"¿Poner el minero en REPOSO? Dejará de minar hasta que lo saques de reposo.":null));
+   ({idle:"¿Poner el minero en REPOSO? Dejará de minar hasta que lo saques de reposo.",
+     hash:"¿Pasar el minero a HASH (700 MHz)? Mina a plena potencia, con más consumo y más calor.",
+     eco:"¿Pasar el minero a ECO (513 MHz)? Mina menos y consume menos. La curva propia del ventilador se apaga, porque la curva mina a 700 MHz y desharía el modo Eco."})[b.dataset.mode]||null));
  document.querySelectorAll("#fans button").forEach(b=>b.onclick=()=>send("fan",b.dataset.fan,null));
  wireCurve();
  document.getElementById("factory").onclick=factory;
